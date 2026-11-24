@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "viver-melhor-ui", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5193"], "port": 5193 }
+  ]
+}
