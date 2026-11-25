@@ -42,9 +42,15 @@ const TEXTOS: [string, string][] = [
   ...["fg", "fg.muted", "fg.subtle", "marinho.fg", "gray.fg", "green.fg", "orange.fg", "red.fg"].flatMap((t) =>
     FUNDOS.map((f): [string, string] => [t, f]),
   ),
-  ["fg.muted", "bg.muted"],
   ["fg.inverted", "bg.inverted"],
   ["topo.fg", "topo.bg"],
+  ["topo.leve", "topo.bg"],
+  ["topo.fg", "topo.subtle"],
+  ["topo.fg", "topo.muted"],
+  ["fg.muted", "bg.muted"],
+  ["fg", "bg.muted"],
+  ["marinho.fg", "bg.panel"],
+  ["fg", "marinho.subtle"],
   ...PALETAS.flatMap((p): [string, string][] => [
     [`${p}.contrast`, `${p}.solid`],
     [`${p}.fg`, `${p}.subtle`],
@@ -52,10 +58,11 @@ const TEXTOS: [string, string][] = [
 ]
 
 const CONTORNOS: [string, string][] = [
-  ...["border.controle", "marinho.border", "gray.border", "marinho.focusRing", "gray.focusRing", "marinho.solid"].flatMap((t) =>
+  ...["border.controle", "marinho.border", "gray.border", "green.solid", "marinho.focusRing", "gray.focusRing", "marinho.solid"].flatMap((t) =>
     FUNDOS.map((f): [string, string] => [t, f]),
   ),
   ["topo.border", "topo.bg"],
+  ["bg.panel", "green.solid"],
   ["topo.focusRing", "topo.bg"],
 ]
 

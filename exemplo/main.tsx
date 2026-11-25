@@ -1,12 +1,52 @@
 import { Badge, Button, Checkbox, Container, Heading, HStack, Input, NativeSelect, Stack, Tabs, Text } from "@chakra-ui/react"
 import { useState } from "react"
 import ReactDOM from "react-dom/client"
-import { Aviso, Barra, Cabecalho, Cartao, Escolha, Provedor, SeletorTema } from "../src/index.js"
+import "../fonte.css"
+import { Aviso, Barra, BotaoEscolha, Cabecalho, Caixa, Cartao, Casca, Escolha, Etiqueta, Faixa, Icone, Linha, Lista, Meio, Provedor, SeletorTema, Tela } from "../src/index.js"
 
 function Exemplo() {
   const [tempo, setTempo] = useState(15)
   return (
-    <>
+    <Casca
+      nome="Exemplo"
+      icone="nutricao"
+      itens={[
+        { href: "#/", rotulo: "Início", icone: "inicio", atual: true },
+        { href: "#/ajustes", rotulo: "Ajustes", icone: "ajustes" },
+      ]}
+    >
+      <Tela titulo="Todos os componentes" detalhe="Claro e escuro" acoes={<Button size="lg">Principal</Button>}>
+      <Lista>
+        <Linha href="#/">
+          <Meio fontWeight="bold">Abre outra tela</Meio>
+          <Etiqueta>3 para fazer</Etiqueta>
+        </Linha>
+        <Linha>
+          <Meio>Só leitura</Meio>
+          <Etiqueta tom="feito">em dia</Etiqueta>
+        </Linha>
+      </Lista>
+      <HStack wrap="wrap">
+        <Etiqueta tom="atencao">no limite</Etiqueta>
+        <Etiqueta tom="limite">passou do limite</Etiqueta>
+        <Etiqueta tom="cinza">sem tarefas</Etiqueta>
+      </HStack>
+      <Lista>
+        {([true, "parcial", false] as const).map((m) => (
+          <Linha key={String(m)}>
+            <Caixa marcado={m} rotulo={String(m)} onChange={() => {}} />
+            <Meio>{String(m)}</Meio>
+          </Linha>
+        ))}
+      </Lista>
+      <HStack wrap="wrap">
+        <BotaoEscolha marcado>Segunda</BotaoEscolha>
+        <BotaoEscolha marcado={false}>Terça</BotaoEscolha>
+        {(["mes", "calendario", "metas", "dados", "hoje", "semana", "compras", "geladeira", "menu", "receitas", "duvidas", "buscar", "menos"] as const).map((n) => (
+          <Icone key={n} nome={n} />
+        ))}
+      </HStack>
+      <Faixa texto="Feita: exemplo" onDesfazer={() => {}} onFechar={() => {}} />
       <Cabecalho nome="Exemplo" detalhe="modo teste">
         <Button size="sm">Ação principal</Button>
         <Button size="sm" variant="outline">
@@ -63,7 +103,8 @@ function Exemplo() {
           </Tabs.Root>
         </Stack>
       </Container>
-    </>
+      </Tela>
+    </Casca>
   )
 }
 
