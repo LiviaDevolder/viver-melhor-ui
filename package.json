@@ -1,7 +1,7 @@
 {
   "name": "viver-melhor-ui",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tema e componentes compartilhados (React e Chakra UI 3) dos apps Viver Melhor: Nutrição, Tarefas e Financeiro.",
   "license": "MIT",
   "author": "Lívia Devolder Pinheiro",
